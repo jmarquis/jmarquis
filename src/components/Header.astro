@@ -1,0 +1,35 @@
+---
+interface Props {
+  notebook?: boolean;
+}
+
+const { notebook = false } = Astro.props;
+---
+
+<header>
+  <a href="/">jmarquis</a>
+  {notebook && <>{" "}&gt; <a href="/notebook">Notebook</a></>}
+</header>
+
+<style>
+header {
+  width: 100%;
+  max-width: calc(20vw + 800px);
+  padding: 2rem 10vw 0;
+  margin: 0 auto;
+  pointer-events: none;
+}
+
+a {
+  font-size: 16px;
+  margin-left: -2px;
+  padding: 2px;
+  text-decoration: none;
+  pointer-events: initial;
+
+  &:hover {
+    background-color: var(--fg-color);
+    color: var(--bg-color);
+  }
+}
+</style>

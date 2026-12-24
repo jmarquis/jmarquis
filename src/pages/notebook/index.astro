@@ -1,0 +1,52 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { formatDate } from "../../utils/formatDate";
+
+const posts = (await getCollection("notebook")).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+---
+
+<BaseLayout title="Notebook">
+  <main>
+    <h1>Notebook</h1>
+    <ul>
+      {posts.map((post) => (
+        <li>
+          <a href={`/notebook/${post.id}`}>{post.data.title}</a>
+          <p class="prose">{post.data.subtitle}</p>
+          <time datetime={post.data.date.toISOString().slice(0, 10)}>{formatDate(post.data.date)}</time>
+        </li>
+      ))}
+    </ul>
+  </main>
+</BaseLayout>
+
+<style>
+main {
+  margin: 16vh auto;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+li {
+  margin-top: 2em;
+
+  a {
+    font-size: 24px;
+    text-decoration: none;
+  }
+}
+
+time {
+  display: block;
+}
+
+p {
+  margin: 0.2em 0 0.4em;
+}
+</style>

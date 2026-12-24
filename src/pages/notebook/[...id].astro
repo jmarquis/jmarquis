@@ -1,0 +1,39 @@
+---
+import { getCollection, render } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { formatDate } from "../../utils/formatDate";
+
+export async function getStaticPaths() {
+  const posts = await getCollection("notebook");
+  return posts.map((post) => ({ params: { id: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+
+<BaseLayout title={post.data.title} notebook>
+  <main>
+    <article>
+      <h1>{post.data.title}</h1>
+      <time datetime={post.data.date.toISOString().slice(0, 10)}>{formatDate(post.data.date)}</time>
+      <div class="prose">
+        <Content />
+      </div>
+    </article>
+  </main>
+</BaseLayout>
+
+<style>
+main {
+  margin: 16vh auto;
+}
+
+h1 {
+  margin-bottom: 0.2em;
+}
+
+.prose {
+  margin-top: 3em;
+}
+</style>
