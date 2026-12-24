@@ -14,7 +14,7 @@ const posts = (await getCollection("notebook")).sort(
     <ul>
       {posts.map((post) => (
         <li>
-          <a href={`/notebook/${post.id}`}>{post.data.title}</a>
+          <h3><a href={`/notebook/${post.id}`}>{post.data.title}</a></h3>
           <p class="prose">{post.data.subtitle}</p>
           <time datetime={post.data.date.toISOString().slice(0, 10)}>{formatDate(post.data.date)}</time>
         </li>
@@ -37,7 +37,6 @@ li {
   margin-top: 2em;
 
   a {
-    font-size: 24px;
     text-decoration: none;
   }
 }
@@ -47,6 +46,6 @@ time {
 }
 
 p {
-  margin: 0.2em 0 0.4em;
+  margin: 1em 0;
 }
 </style>
