@@ -5,7 +5,7 @@ const adobeFonts = fontProviders.adobe({ id: "jcy1wax" });
 
 // https://astro.build/config
 export default defineConfig({
-  site: "https://jeremymarqu.is",
+  site: "https://jmarqu.is",
   fonts: [
     {
       provider: adobeFonts,

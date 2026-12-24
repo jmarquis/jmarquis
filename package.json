@@ -15,6 +15,7 @@
     "astro": "^7.5.2"
   },
   "devDependencies": {
-    "sass-embedded": "^1.109.0"
+    "sass-embedded": "^1.109.0",
+    "wrangler": "^4.177.0"
   }
 }

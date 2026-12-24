@@ -1,0 +1,10 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "jmarquis",
+  "compatibility_date": "2026-12-24",
+  "routes": [{ "pattern": "jmarqu.is", "custom_domain": true }],
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "drop-trailing-slash"
+  }
+}
