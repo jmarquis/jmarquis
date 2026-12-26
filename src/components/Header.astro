@@ -1,14 +1,12 @@
 ---
-interface Props {
-  notebook?: boolean;
-}
+const [section, subpage] = Astro.url.pathname.split("/").filter(Boolean);
 
-const { notebook = false } = Astro.props;
+const Label = !subpage || subpage === "tags" ? "h1" : "span";
 ---
 
 <header>
   <a href="/">jmarquis</a>
-  {notebook && <>{" "}&gt; <a href="/notebook">Notebook</a></>}
+  {section && <>{" "}&gt; <Label><a href={`/${section}`}>{section}</a></Label></>}
 </header>
 
 <style>
@@ -18,6 +16,11 @@ header {
   padding: 2rem 5vw 0;
   margin: 0 auto;
   pointer-events: none;
+}
+
+h1 {
+  display: inline;
+  font: inherit;
 }
 
 a {

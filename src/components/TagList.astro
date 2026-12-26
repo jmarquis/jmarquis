@@ -1,0 +1,34 @@
+---
+import { tagUrl } from "../utils/notebook";
+
+interface Props {
+  tags: string[];
+}
+
+const { tags } = Astro.props;
+---
+
+{tags.length > 0 && (
+  <ul aria-label="Tags">
+    {tags.map((tag) => <li><a href={tagUrl(tag)}>{tag}</a></li>)}
+  </ul>
+)}
+
+<style>
+ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5em;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+li {
+  margin: 0;
+}
+
+a {
+  text-decoration: none;
+}
+</style>

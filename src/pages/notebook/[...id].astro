@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import TagList from "../../components/TagList.astro";
 import { formatDate } from "../../utils/formatDate";
 
 export async function getStaticPaths() {
@@ -12,11 +13,14 @@ const { post } = Astro.props;
 const { Content } = await render(post);
 ---
 
-<BaseLayout title={post.data.title} notebook>
+<BaseLayout title={post.data.title}>
   <main>
     <article>
       <h1>{post.data.title}</h1>
-      <time datetime={post.data.date.toISOString().slice(0, 10)}>{formatDate(post.data.date)}</time>
+      <div class="meta">
+        <time datetime={post.data.date.toISOString().slice(0, 10)}>{formatDate(post.data.date)}</time>
+        <TagList tags={post.data.tags} />
+      </div>
       <div class="prose">
         <Content />
       </div>
@@ -30,7 +34,14 @@ main {
 }
 
 h1 {
-  margin-bottom: 0.2em;
+  margin-bottom: 0.5em;
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  flex-flow: row wrap;
+  gap: 1em 2em;
 }
 
 .prose {

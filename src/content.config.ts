@@ -8,6 +8,12 @@ const notebook = defineCollection({
     title: z.string(),
     subtitle: z.string(),
     date: z.coerce.date(),
+    tags: z
+      .array(z.union([z.string(), z.number()]).transform(String))
+      .nullish()
+      .transform((tags) => [
+        ...new Set((tags ?? []).map((tag) => tag.trim().toLowerCase())),
+      ]),
   }),
 });
 

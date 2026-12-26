@@ -1,0 +1,13 @@
+---
+import NotebookList from "../../../components/NotebookList.astro";
+import { getTags, tagSlug } from "../../../utils/notebook";
+
+export async function getStaticPaths() {
+  const tags = await getTags();
+  return tags.map((tag) => ({ params: { tag: tagSlug(tag) }, props: { tag } }));
+}
+
+const { tag } = Astro.props;
+---
+
+<NotebookList tag={tag} />

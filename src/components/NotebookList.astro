@@ -1,0 +1,65 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import TagList from "./TagList.astro";
+import { formatDate } from "../utils/formatDate";
+import { getPosts } from "../utils/notebook";
+
+interface Props {
+  tag?: string;
+}
+
+const { tag } = Astro.props;
+const posts = (await getPosts()).filter((post) => !tag || post.data.tags.includes(tag));
+---
+
+<BaseLayout title={tag ? `Notebook #${tag}` : "Notebook"}>
+  <main>
+    {tag && <p>Tag: {tag} <a href="/notebook" aria-label="Clear tag filter">X</a></p>}
+    <ul>
+      {posts.map((post) => (
+        <li>
+          <h3><a href={`/notebook/${post.id}`}>{post.data.title} →</a></h3>
+          <p class="prose">{post.data.subtitle}</p>
+          <div class="meta">
+            <time datetime={post.data.date.toISOString().slice(0, 10)}>{formatDate(post.data.date)}</time>
+            <TagList tags={post.data.tags} />
+          </div>
+        </li>
+      ))}
+    </ul>
+  </main>
+</BaseLayout>
+
+<style>
+main {
+  margin: 16vh auto;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+li {
+  margin-top: 2em;
+
+  a {
+    text-decoration: none;
+  }
+}
+
+time {
+  display: block;
+}
+
+p {
+  margin: 1em 0;
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  flex-flow: row wrap;
+  gap: 1em 2em;
+}
+</style>
