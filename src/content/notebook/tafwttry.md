@@ -2,7 +2,7 @@
 title: There are far worse things than repeating yourself
 subtitle: The difference between duplicate code and duplicate intent.
 date: 2020-02-14
-tags: [coding]
+tags: [work, coding]
 ---
 
 If you write code for a living, you've probably heard the term "[Don't Repeat Yourself](https://en.wikipedia.org/wiki/Don%27t_repeat_yourself)" (DRY) at some point. The gospel of DRY has become fairly ubiquitous in the software world in the two decades since The Pragmatic Programmer first formalized the principle, and the high-level idea behind it seems sensible enough: if you need to do the same thing in two spots, write the code once and reference it in both places, as opposed to writing the same code twice. In other words, avoid duplicating code.

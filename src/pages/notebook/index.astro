@@ -1,5 +1,17 @@
 ---
+import BaseLayout from "../../layouts/BaseLayout.astro";
 import NotebookList from "../../components/NotebookList.astro";
 ---
 
-<NotebookList />
+<BaseLayout title="Notebook">
+  <main>
+    <p class="prose">Random things I've written down for myself over the years.</p>
+    <NotebookList />
+  </main>
+</BaseLayout>
+
+<style>
+main {
+  margin: 16vh auto;
+}
+</style>
