@@ -72,6 +72,28 @@ a {
     color: var(--bg-color);
     text-decoration: none;
   }
+
+  &[href^="http"] {
+    &::after {
+      display: inline-block;
+      position: relative;
+      top: -2px;
+      width: 16px;
+      height: 16px;
+      margin: 0 0 0 8px;
+      vertical-align: middle;
+      background-color: currentColor;
+      mask: url("../assets/external.svg") no-repeat center / contain;
+    }
+
+    &:hover {
+      margin-right: -28px;
+
+      &::after {
+        content: "";
+      }
+    }
+  }
 }
 
 main {
